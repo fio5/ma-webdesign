@@ -1,5 +1,5 @@
 // API_URL: Google Apps Script web app URL (set after deploying apps-script.gs). Empty = draft/preview mode.
-window.API_URL = "";
+window.API_URL = "https://script.google.com/macros/s/AKfycbyxS5lPienKxlye4UbRkpuJdXzbhj2N69cR6LBFQEQCDltd9t83MzTApxreGk-8fzks/exec";
 window.DEFAULT_CONFIG = {
   brand:{name:"MA_WebDesign", name_ar:"MA_WebDesign", tagline:"WEB DESIGN + DEVELOPMENT", tagline_ar:"تصميم وتطوير المواقع", footer:"Web Design + Development", footer_ar:"تصميم وتطوير المواقع", year:"2026"},
   theme:{bg:"#070b16", bg2:"#0c1226", ink:"#eef2fb", muted:"#8f9ab6", blue:"#2f6bff", blue2:"#5aa2ff", amber:"#ffb454"},
