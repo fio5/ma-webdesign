@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Dashboard | MA_WebDesign</title>
+<style>
+:root{--bg:#e4e9e4;--card:#f3f4f1;--tile:#e7ece6;--lime:#e8f78d;--ink:#161719;--mut:#7b827c;--line:rgba(22,23,25,.1)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Manrope','Noto Sans Display',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:26px;display:grid;place-items:start center}
+button{font:inherit;cursor:pointer}
+input,textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid transparent;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:0;transition:.2s}
+input:focus,textarea:focus{border-color:var(--ink)}input[type=color]{padding:3px;height:46px}input[type=checkbox]{width:auto;accent-color:#161719}
+label{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+.b{border:0;border-radius:999px;padding:11px 20px;background:var(--ink);color:#fff;font-weight:600;font-size:13px;transition:.25s}.b:hover{transform:translateY(-2px)}
+.b.g{background:#fff;color:var(--ink)}.b.d{background:#fff;color:#c0392b}.b.l{background:var(--lime);color:var(--ink)}
+#login{display:grid;place-items:center;min-height:90vh;width:100%}#login div{width:360px;background:var(--card);border-radius:28px;padding:38px}
+#login h2{font-size:28px;font-weight:600;margin-bottom:8px}#login p{color:var(--mut);font-size:13px;margin-bottom:16px}
+#app{display:none;grid-template-columns:78px 1fr;width:100%;max-width:1280px;background:var(--card);border-radius:34px;overflow:hidden;min-height:calc(100vh - 52px);box-shadow:0 30px 80px -30px rgba(0,0,0,.25)}
+aside{background:var(--ink);padding:18px 11px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.lg{width:48px;height:48px;border-radius:15px;background:#fff;display:grid;place-items:center;margin-bottom:18px;font-weight:800;font-size:15px;letter-spacing:-.04em}
+aside button{width:48px;height:48px;border-radius:50%;border:0;background:none;color:#9aa09b;font-size:19px;transition:.25s}aside button:hover{background:#2a2c2f;color:#fff}aside button.on{background:#3a3c3f;color:#fff}
+aside .sp{flex:1}
+main{padding:30px 36px 120px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+h1{font-size:clamp(28px,4vw,46px);font-weight:400;line-height:1.1;letter-spacing:-.03em}h1 b{font-weight:600}
+h1 .chip{display:inline-block;background:var(--lime);border-radius:999px;padding:0 16px;font-size:.6em;vertical-align:middle;font-weight:600;letter-spacing:0}
+.sub{color:var(--mut);font-size:13px;margin-top:8px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pills button{border:0;background:#fff;border-radius:999px;padding:11px 20px;font-size:13px;font-weight:600;color:var(--ink);transition:.2s}.pills button.on{background:var(--ink);color:#fff}.pills button:hover:not(.on){background:var(--lime)}
+.card{background:var(--tile);border-radius:24px;padding:22px;margin-bottom:14px}.card h4{font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bi{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bi>div{min-width:0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-bottom:14px}
+.st{border-radius:26px;padding:22px;background:var(--tile);grid-column:span 3;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.st.lime{background:var(--lime)}.st.dark{background:var(--ink);color:#fff}
+.st .ic{width:40px;height:40px;border-radius:13px;background:#fff;display:grid;place-items:center;font-size:16px;color:var(--ink)}
+.st small{font-size:13px;opacity:.7;display:block;margin-bottom:2px}.st .num{font-size:54px;font-weight:300;letter-spacing:-.04em;line-height:1}
+.wide{grid-column:span 7}.side{grid-column:span 5}
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:16px}.bar2{display:grid;grid-template-columns:120px 1fr 28px;align-items:center;gap:12px;font-size:13px}
+.bar2 i{display:block;height:26px;border-radius:999px;background:var(--ink);min-width:26px;transition:.6s}.bar2 i.o{background:var(--lime);box-shadow:inset 0 0 0 1px var(--line)}
+.tg{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:12px 16px;margin-top:8px;font-size:14px;font-weight:600}
+.tg label{margin:0;display:flex;gap:8px;align-items:center;color:var(--ink);font-size:13px}
+.lead{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:10px}.lead small{color:var(--mut)}
+.thumb{height:80px;border-radius:12px;margin-top:8px}
+.bot{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);display:none;gap:8px;align-items:center;background:var(--ink);padding:8px;border-radius:999px;box-shadow:0 20px 50px -10px rgba(0,0,0,.4);z-index:5}
+.bot .b{background:#2a2c2f}.bot .b.l{background:var(--lime);color:var(--ink)}#msg{color:#cfd3cf;font-size:12px;padding:0 12px;max-width:200px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){body{padding:0}#app{grid-template-columns:1fr;border-radius:0;min-height:100vh}aside{flex-direction:row;padding:10px;overflow:auto;justify-content:flex-start}.lg{margin:0 8px 0 0}aside .sp{display:none}main{padding:22px 16px 120px}.st,.wide,.side{grid-column:span 6}.wide,.side{grid-column:span 12}.row,.bi{grid-template-columns:1fr}.bar2{grid-template-columns:90px 1fr 24px}.top{flex-direction:column}.bot{width:calc(100% - 20px);overflow:auto}}
+</style></head><body>
+<div id="login"><div><h2>Dashboard</h2><p>Enter your admin secret. It is checked by your own backend and is never stored in the site code.</p><input id="sec" type="password" placeholder="Admin secret"><br><br><button class="b" style="width:100%" onclick="login()">Sign in</button><p id="lerr" style="margin-top:12px;color:#ff9aa8"></p></div></div>
+<div id="app"><aside><div class="lg">MA</div>
+<button title="Overview" onclick="tab='Overview';draw()">⌂</button><button title="Content" onclick="tab='General';draw()">✎</button><button title="Leads" onclick="tab='Leads';draw()">✉</button><button title="Theme" onclick="tab='Theme';draw()">◐</button><div class="sp"></div>
+<button title="Preview site" onclick="preview()">↗</button><button title="Sign out" onclick="logout()">⏻</button></aside>
+<main><div class="top"><div><h1 id="h1"></h1><div class="sub" id="sub"></div></div><div class="actions"><button class="b g" onclick="preview()">Preview ↗</button><button class="b" onclick="save()">Publish changes</button></div></div><div class="pills" id="tabs"></div><div id="main"></div></main>
+<div class="bot" id="bot"><span id="msg"></span><button class="b" onclick="reset()">Reset</button><button class="b l" onclick="save()">Publish</button></div></div>
+<script src="config.js"></script>
+<script>
+let C,SECRET="",tab="Overview",LEADS=null;const $=s=>document.querySelector(s);
+const API=window.API_URL;
+const clone=o=>JSON.parse(JSON.stringify(o));
+async function call(body){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({secret:SECRET,...body})});return r.json()}
+async function login(){SECRET=$("#sec").value;
+ if(API){try{const r=await call({action:"check"});if(!r.ok){$("#lerr").textContent="Wrong secret.";return}}catch(e){$("#lerr").textContent="Cannot reach backend.";return}
+  try{const j=await (await fetch(API+"?action=config")).json();C=Object.assign(clone(DEFAULT_CONFIG),j.config||{})}catch(e){C=clone(DEFAULT_CONFIG)}}
+ else{C=JSON.parse(localStorage.getItem('ma_cfg_draft')||'null')||clone(DEFAULT_CONFIG)}
+ $("#login").style.display="none";$("#app").style.display="grid";draw()}
+function logout(){sessionStorage.clear();location.reload()}
+const TABS=["Overview","General","Hero","Services","Projects","Testimonials","Contact & Social","Theme","Sections","Interface text","Leads"];
+function set(path,v){const p=path.split('.');let o=C;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=v}
+function f(label,path,val,type="text"){const v=String(val??"").replace(/"/g,"&quot;");
+ if(type==="check")return `<label><input type="checkbox" ${val?"checked":""} onchange="set('${path}',this.checked)"> ${label}</label>`;
+ if(type==="color")return `<label>${label}</label><input type="color" value="${v}" oninput="set('${path}',this.value)">`;
+ const noAr=/(whatsapp|phone|handle|email|url|year)$/.test(path);
+ const one=(p,x,dir,lab)=>type==="area"?`<label>${lab}</label><textarea rows="3" ${dir} oninput="set('${p}',this.value)">${String(x??"").replace(/</g,"&lt;")}</textarea>`:`<label>${lab}</label><input type="text" ${dir} value="${String(x??"").replace(/"/g,"&quot;")}" oninput="set('${p}',this.value)">`;
+ if(noAr)return one(path,val,"",label);
+ const arv=getSafe(path+"_ar");
+ return `<div class="bi"><div>${one(path,val,"",label+" · EN")}</div><div>${one(path+"_ar",arv,'dir="rtl" placeholder="العربية"',label+" · عربي")}</div></div>`}
+function getSafe(p){try{return p.split('.').reduce((o,k)=>o[k],C)}catch(e){return ""}}
+function list(path,arr,fields,newItem,title){return arr.map((it,i)=>`<div class="card"><h4>${title(it,i)}<span><button class="b g" onclick="mv('${path}',${i},-1)">↑</button> <button class="b g" onclick="mv('${path}',${i},1)">↓</button> <button class="b d" onclick="rm('${path}',${i})">Remove</button></span></h4>${fields(it,`${path}.${i}`)}</div>`).join("")+`<button class="b" onclick='add("${path}",${JSON.stringify(newItem)})'>+ Add</button>`}
+function get(path){return path.split('.').reduce((o,k)=>o[k],C)}
+function mv(p,i,d){const a=get(p),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];draw()}
+function rm(p,i){if(confirm("Remove this item?")){get(p).splice(i,1);draw()}}
+function add(p,it){get(p).push(it);draw()}
+function img(path,val){return `<label>Image (paste a URL or upload)</label><input value="${val||""}" placeholder="https://..." oninput="set('${path}',this.value)"><input type="file" accept="image/*" style="margin-top:8px" onchange="up(this,'${path}')">${val?`<img class="thumb" src="${val}">`:""}`}
+function up(el,path){const fl=el.files[0];if(!fl)return;const im=new Image();im.onload=()=>{const s=Math.min(1,900/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);set(path,c.toDataURL('image/jpeg',.6));draw()};im.src=URL.createObjectURL(fl)}
+function secHead(a,b,p){return `${f("Small label","%.tag".replace('%',p),a.tag)}${f("Title (use &lt;b&gt;bold&lt;/b&gt; for emphasis)","%.title".replace('%',p),a.title)}`}
+const cnt=(n,mx)=>`<div class="bar2"><span>${n[0]}</span><i class="${n[2]?'o':''}" style="width:${Math.max(8,Math.min(100,n[1]/mx*100))}%"></i><b>${n[1]}</b></div>`;
+const V={
+Overview:()=>{const vs=C.sections.filter(s=>s.show).length,L=LEADS===null?(API?"…":"–"):LEADS.length;
+ const items=[["Services",C.services.items.length],["Projects",C.work.items.length],["Testimonials",C.testimonials.items.length,1],["Process steps",C.process.items.length],["Social links",C.social.length,1]],mx=Math.max(4,...items.map(x=>x[1]));
+ return `<div class="grid"><div class="st lime"><div class="ic">✉</div><div><small>Messages received</small><div class="num">${L}</div></div></div>
+<div class="st"><div class="ic">▣</div><div><small>Projects</small><div class="num">${C.work.items.length}</div></div></div>
+<div class="st"><div class="ic">✦</div><div><small>Services</small><div class="num">${C.services.items.length}</div></div></div>
+<div class="st dark"><div class="ic">◫</div><div><small>Sections visible</small><div class="num">${vs}<span style="font-size:18px;opacity:.6"> / ${C.sections.length}</span></div></div></div></div>
+<div class="grid"><div class="card wide" style="margin:0;grid-column:span 7"><h4>Content on the site</h4><div class="bars">${items.map(i=>cnt(i,mx)).join("")}</div></div>
+<div class="card side" style="margin:0;grid-column:span 5"><h4>Sections <button class="b g" onclick="tab='Sections';draw()">Edit</button></h4>${C.sections.map((s,i)=>`<div class="tg"><span>${s.label}</span><label><input type="checkbox" ${s.show?"checked":""} onchange="set('sections.${i}.show',this.checked);draw()"> ${s.show?"Visible":"Hidden"}</label></div>`).join("")}</div></div>
+<div class="card"><h4>Latest messages <button class="b g" onclick="tab='Leads';draw()">All</button></h4><div style="margin-top:12px">${API?(LEADS===null?"Loading…":(LEADS.slice(0,3).map(l=>`<div class="lead"><b>${esc(l.name)}</b> · ${esc(l.contact)}<br>${esc(l.message)}</div>`).join("")||"No messages yet.")):"Connect the backend to receive messages from the contact form."}</div></div>`},
+General:()=>`<div class="card">${f("Name / brand text","brand.name",C.brand.name)}${f("Tagline","brand.tagline",C.brand.tagline)}${f("Footer text","brand.footer",C.brand.footer)}${f("Year","brand.year",C.brand.year)}</div>`,
+Hero:()=>`<div class="card">${f("Headline (&lt;b&gt; for blue emphasis)","hero.title",C.hero.title,"area")}${f("Intro text","hero.lead",C.hero.lead,"area")}<div class="row"><div>${f("Main button","hero.cta1",C.hero.cta1)}</div><div>${f("Second button","hero.cta2",C.hero.cta2)}</div></div></div>`,
+Services:()=>`<div class="card">${secHead(C.services,0,"services")}</div>`+list("services.items",C.services.items,(s,p)=>`${f("Title",p+".title",s.title)}${f("Description",p+".text",s.text,"area")}${f("Price (optional, shown on card)",p+".price",s.price)}`,{title:"New service",text:"",price:""},(s,i)=>s.title||"Service"),
+Projects:()=>`<div class="card">${secHead(C.work,0,"work")}</div>`+list("work.items",C.work.items,(s,p)=>`<div class="row"><div>${f("Title",p+".title",s.title)}</div><div>${f("Category",p+".category",s.category)}</div></div>${f("Description",p+".text",s.text,"area")}${f("Tags (comma separated)",p+".chips",s.chips)}${f("Link to live site",p+".url",s.url)}${img(p+".image",s.image)}`,{title:"New project",category:"WEBSITE",text:"",chips:"",url:"",image:""},(s)=>s.title||"Project"),
+Testimonials:()=>`<div class="card">${secHead(C.testimonials,0,"testimonials")}<small style="color:#8f9ab6">The section stays hidden while it has no entries. Only add real client words.</small></div>`+list("testimonials.items",C.testimonials.items,(s,p)=>`${f("Quote",p+".text",s.text,"area")}<div class="row"><div>${f("Name",p+".name",s.name)}</div><div>${f("Role / company",p+".role",s.role)}</div></div>`,{text:"",name:"",role:""},(s)=>s.name||"Testimonial"),
+"Contact & Social":()=>`<div class="card"><div class="row"><div>${f("WhatsApp number (country code, digits)","contact.whatsapp",C.contact.whatsapp)}</div><div>${f("Phone shown","contact.phone",C.contact.phone)}</div><div>${f("WhatsApp name / handle","contact.handle",C.contact.handle)}</div></div>${f("Email","contact.email",C.contact.email)}${f("Section title","contact.title",C.contact.title)}${f("Section text","contact.text",C.contact.text,"area")}${f("WhatsApp button text","contact.button",C.contact.button)}${f("Show contact form","contact.showForm",C.contact.showForm,"check")}</div><h4 style="margin:20px 0 10px">Social links</h4>`+list("social",C.social,(s,p)=>`<div class="row"><div>${f("Label (Instagram...)",p+".label",s.label)}</div><div>${f("URL",p+".url",s.url)}</div></div>`,{label:"Instagram",url:"https://"},(s)=>s.label||"Link"),
+Theme:()=>`<div class="card"><div class="row">${[["bg","Background"],["bg2","Alt background"],["ink","Text"],["muted","Muted text"],["blue","Primary"],["blue2","Primary light"],["amber","Accent"]].map(([k,l])=>`<div>${f(l,"theme."+k,C.theme[k],"color")}</div>`).join("")}</div></div>`,
+Sections:()=>`<div class="sub">Show, hide and reorder the sections of the home page.</div>`+C.sections.map((s,i)=>`<div class="card"><h4>${s.label}<span><button class="b g" onclick="mv('sections',${i},-1)">↑</button> <button class="b g" onclick="mv('sections',${i},1)">↓</button></span></h4>${f("Menu label","sections."+i+".label",s.label)}${f("Visible","sections."+i+".show",s.show,"check")}</div>`).join(""),
+"Interface text":()=>`<div class="sub">Buttons, form labels and small texts, in both languages.</div><div class="card">${[["whatsapp","Nav WhatsApp button"],["visit","Visit site link"],["contact","Contact label"],["name_ph","Form: name"],["contact_ph","Form: phone/email"],["msg_ph","Form: message"],["send","Send button"],["sent","Success message"],["fail","Error message"]].map(([k,l])=>f(l,"ui."+k,C.ui[k])).join("")}</div>`,
+Leads:()=>`<div id="leads" class="card">Loading…</div>`};
+function draw(){document.getElementById("bot").style.display=tab==="Overview"?"none":"flex";
+ $("#tabs").innerHTML=TABS.map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';draw()">${t}</button>`).join("");
+ $("#h1").innerHTML=tab==="Overview"?`Managing <span class="chip">your site</span><br><b>MA_WebDesign</b>`:`<b>${tab}</b>`;
+ $("#sub").textContent=API?"Changes go live for visitors when you press Publish.":"Draft mode: no backend connected yet. Preview works in this browser only.";
+ $("#main").innerHTML=V[tab]();
+ if(API&&LEADS===null)fetch(API+"?action=leads&secret="+encodeURIComponent(SECRET)).then(r=>r.json()).then(j=>{LEADS=j.leads||[];if(tab==="Overview"||tab==="Leads")draw()}).catch(()=>{LEADS=[]});
+ if(tab==="Leads")leads()}
+async function leads(){const el=$("#leads");if(!API){el.innerHTML="Messages from the contact form appear here once the backend is connected.";return}
+ try{const j=await (await fetch(API+"?action=leads&secret="+encodeURIComponent(SECRET))).json();el.innerHTML=(j.leads||[]).map(l=>`<div class="lead"><b>${esc(l.name)}</b> · ${esc(l.contact)}<br>${esc(l.message)}<br><small>${new Date(l.time).toLocaleString()}</small></div>`).join("")||"No messages yet."}catch(e){el.textContent="Could not load."}}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function preview(){localStorage.setItem('ma_cfg_draft',JSON.stringify(C));window.open('index.html?preview=1','_blank')}
+async function save(){$("#msg").textContent="Saving…";localStorage.setItem('ma_cfg_draft',JSON.stringify(C));
+ if(!API){$("#msg").textContent="Saved as local draft (no backend yet).";return}
+ try{const r=await call({action:"save",config:C});$("#msg").textContent=r.ok?"Published ✓":"Failed: "+(r.error||"")}catch(e){$("#msg").textContent="Could not reach backend."}}
+function reset(){if(confirm("Reset everything to defaults?")){C=clone(DEFAULT_CONFIG);draw()}}
+</script></body></html>
