@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MA_WebDesign | Web Design + Development</title>
-<meta name="description" content="MA_WebDesign: modern websites and online stores.">
+<title>MA_WebDesign | تصميم وتطوير المواقع والمتاجر الإلكترونية | Web Design</title>
+<meta name="description" content="MA_WebDesign: تصميم وتطوير مواقع ومتاجر إلكترونية حديثة بالعربي والإنجليزي في مصر. Modern websites and online stores in Arabic and English.">
+<link rel="canonical" href="https://fio5.github.io/ma-webdesign/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MA_WebDesign"><meta property="og:title" content="MA_WebDesign | تصميم وتطوير المواقع"><meta property="og:description" content="Modern websites and online stores in Arabic and English. مواقع ومتاجر إلكترونية حديثة بالعربي والإنجليزي."><meta property="og:url" content="https://fio5.github.io/ma-webdesign/">
+<meta name="theme-color" content="#070b16">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MA_WebDesign","url":"https://fio5.github.io/ma-webdesign/","description":"Web design and development: websites and online stores in Arabic and English.","areaServed":"EG","availableLanguage":["ar","en"],"serviceType":["Web design","Web development","E-commerce websites"]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070b16;--bg2:#0c1226;--ink:#eef2fb;--mut:#8f9ab6;--blue:#2f6bff;--blue2:#5aa2ff;--amber:#ffb454;--line:rgba(255,255,255,.1);--r:30px}
@@ -108,4 +112,32 @@ body{padding:6px;gap:6px}:root{--r:22px}nav{top:14px;left:14px;right:14px}.links
 .steps{grid-template-columns:1fr 1fr}.step{min-height:200px;padding:22px}.form{grid-template-columns:1fr}.tilt{aspect-ratio:4/3.4}.scrollcue{display:none}
 .hrow{flex-direction:column;align-items:flex-start}.word,[dir=rtl] .word{font-size:10.6vw;margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.word span{transform:none}.rv{opacity:1;transform:none}}
-</style></head><body><div id="app"></div><script src="config.js"></script><script src="site.js"></script></body></html>
+
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(36px,5vw,64px)}
+.wc{padding:30px 26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(47,107,255,.14),rgba(255,255,255,.02) 60%);min-height:230px;display:flex;flex-direction:column;gap:14px;transition:.5s cubic-bezier(.2,.7,.2,1)}
+.wc:hover{transform:translateY(-6px);border-color:rgba(255,180,84,.5)}
+.wc .wn{color:var(--amber);font-weight:700;font-size:13px;letter-spacing:.12em}
+.wc h3{font-size:clamp(20px,2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2}[dir=rtl] .wc h3{letter-spacing:0;line-height:1.4}
+.wc p{color:var(--mut);font-size:15px;margin-top:auto}
+.why{padding-bottom:clamp(40px,6vw,80px)}.faq{padding-bottom:clamp(40px,6vw,80px)}
+.fl{margin-top:clamp(30px,5vw,56px);max-width:900px;border-top:1px solid var(--line)}
+.fq{border-bottom:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.01em}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary i{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);position:relative;transition:.4s}
+.fq summary i:before,.fq summary i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--amber);transform:translate(-50%,-50%);transition:.4s}
+.fq summary i:after{transform:translate(-50%,-50%) rotate(90deg)}
+.fq[open] summary i{background:var(--amber);transform:rotate(180deg)}.fq[open] summary i:before,.fq[open] summary i:after{background:#000}.fq[open] summary i:after{opacity:0}
+.fq p{color:var(--mut);padding:0 56px 26px 0;max-width:720px}[dir=rtl] .fq p{padding:0 0 26px 56px}
+.types{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.types>span{color:var(--mut);font-size:13px;margin-inline-end:6px}
+.ty input{position:absolute;opacity:0;pointer-events:none}
+.ty b{display:inline-block;padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:#cdd5ea;cursor:pointer;transition:.3s;background:rgba(255,255,255,.04)}
+.ty:hover b{border-color:rgba(255,255,255,.4)}
+.ty input:checked+b{background:linear-gradient(135deg,var(--blue2),var(--blue));border-color:transparent;color:#fff}
+.ty input:focus-visible+b{outline:2px solid var(--amber);outline-offset:2px}
+.wfab{position:fixed;z-index:60;bottom:22px;inset-inline-end:22px;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:.35s cubic-bezier(.2,.7,.2,1)}
+.wfab:hover{transform:translateY(-4px) scale(1.06)}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wgrid{grid-template-columns:1fr}.wc{min-height:0}.fq p{padding-right:0}[dir=rtl] .fq p{padding-left:0}.wfab{width:52px;height:52px;bottom:16px;inset-inline-end:16px}}
+</style></head><body><div id="app"></div><noscript><h1>MA_WebDesign</h1><p>تصميم وتطوير المواقع والمتاجر الإلكترونية بالعربي والإنجليزي. Web design and development: websites and online stores in Arabic and English.</p></noscript><script src="config.js"></script><script src="site.js"></script></body></html>
